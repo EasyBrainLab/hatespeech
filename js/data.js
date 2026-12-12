@@ -65,12 +65,12 @@ window.DATA = {
   vierSeiten: {
     kommentarNr: 3,
     seiten: [
-      { seite: "Sachseite", text: "Kaum echte Information – nur eine Behauptung über die Zukunft („dann 400“), ohne Beleg." },
+      { seite: "Sachebene", text: "Kaum echte Information – nur eine Behauptung über die Zukunft („dann 400“), ohne Beleg." },
       { seite: "Selbstkundgabe", text: "„Ich habe Angst und bin wütend. Ich sehe mich als Verteidiger von Südheim.“" },
-      { seite: "Beziehungsseite", text: "„Ihr Nordheimer seid Eindringlinge und gehört nicht zu uns.“ – Abwertung, keine Augenhöhe." },
+      { seite: "Beziehungsebene", text: "„Ihr Nordheimer seid Eindringlinge und gehört nicht zu uns.“ – Abwertung, keine Augenhöhe." },
       { seite: "Appell", text: "„Tut endlich etwas gegen die!“ – versteckter Aufruf zum Handeln." },
     ],
-    fazit: "Bei Hassrede sind Beziehungsseite und Appell überladen, die Sachseite ist fast leer.",
+    fazit: "Bei Hassrede sind Beziehungsebene und Appell überladen, die Sachebene ist fast leer.",
   },
 
   // Erarbeitung II: Maßnahmen für die Priorisierung in Particify
@@ -102,8 +102,8 @@ window.DATA = {
       antworten: ["Sie ist kurz, scharf und erzeugt viel Aufmerksamkeit.", "Sie hat die besseren Argumente.", "Sie wird nur von wenigen gelesen."],
       richtig: 0, erklaerung: "Gegenrede muss argumentieren und erklären – das ist langsamer und bekommt weniger Aufmerksamkeit." },
     { frage: "Welche Seite des 4-Seiten-Modells ist bei Hassrede fast leer?",
-      antworten: ["Die Beziehungsseite", "Der Appell", "Die Sachseite"],
-      richtig: 2, erklaerung: "Hassrede enthält kaum Fakten. Stark sind dafür Beziehungsseite (Abwertung) und Appell (Aufruf)." },
+      antworten: ["Die Beziehungsebene", "Der Appell", "Die Sachebene"],
+      richtig: 2, erklaerung: "Hassrede enthält kaum Fakten. Stark sind dafür Beziehungsebene (Abwertung) und Appell (Aufruf)." },
     { frage: "Was hilft am besten gegen Hassrede?",
       antworten: ["Nur strengere Strafen", "Eine Kombination aus Bildung, behutsamen Gesetzen und Vorbildern", "Am besten gar nicht reagieren"],
       richtig: 1, erklaerung: "Keine Maßnahme reicht allein. Nur das Zusammenspiel hilft." },

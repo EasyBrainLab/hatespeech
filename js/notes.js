@@ -3,7 +3,7 @@
 // say = was ihr sagt · do = was ihr tut · info = Lösung / Hintergrund aus dem Text
 
 window.NOTES = [
-  { titel: 'Titel', say: ['Begrüßen, euch kurz vorstellen.', 'Hinweis vorlesen: sensibles Thema, alle Beispiele sind ausgedacht.'], do: [], info: [] },
+  { titel: 'Titel', say: ['Begrüßen, euch kurz vorstellen, Thema nennen.'], do: [], info: [] },
 
   { titel: 'Ablauf', say: ['„Das ist unser Ablauf für heute.“'], do: ['Nur ca. 30 Sekunden – nicht jede Phase erklären.'], info: [] },
 
@@ -32,8 +32,8 @@ window.NOTES = [
     do: ['Paare nennen ihre Lösung, dann den Kommentar anklicken.'],
     info: ['Kommentar 4 richtet sich auch gegen die Helfer („Verräter“) – wie im Text („Verräter am Volk“, Z. 28).'] },
 
-  { titel: '4-Seiten-Modell', say: ['„Ihr kennt das 4-Seiten-Modell. Was sagt Kommentar 3 auf der Sachseite? Und auf der Beziehungsseite?“'],
-    do: ['Gemeinsam: Schüler nennen die Seiten, ihr deckt sie auf. Fazit erscheint, wenn alle 4 offen sind.', 'Ca. 2 Min. Wenn die Zeit knapp ist: nur Sachseite und Beziehungsseite.'],
+  { titel: '4-Seiten-Modell', say: ['„Ihr kennt das 4-Seiten-Modell. Was sagt Kommentar 3 auf der Sachebene? Und auf der Beziehungsebene?“'],
+    do: ['Gemeinsam: Schüler nennen die Ebenen, ihr deckt sie auf. Fazit erscheint, wenn alle 4 offen sind.', 'Ca. 2 Min. Wenn die Zeit knapp ist: nur Sachebene und Beziehungsebene.'],
     info: ['Optional Axiome: Inhalts- und Beziehungsaspekt – bei Hassrede dominiert die Beziehung.'] },
 
   { titel: 'Warum so wirkungsvoll?', say: ['„Welcher Kommentar bekommt wohl mehr Likes – 3 oder 5? Warum?“'],
