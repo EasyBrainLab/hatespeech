@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Referentenansicht – Hate Speech</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #171b22; color: #e9edf3; overflow: hidden; }
+  .rbar { display: flex; align-items: center; gap: 18px; padding: 10px 18px; background: #222936; }
+  .rbar .ph { font-weight: 700; }
+  .rbar .nr { color: #9aa4b5; }
+  .rbar .tm { margin-left: auto; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .rbar .tm.over { color: #ff9f8a; }
+  .rbar button, .navb button { background: #34405a; color: #fff; border: 0; border-radius: 10px; padding: 8px 14px; font-size: 15px; }
+  .main { flex: 1; display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; padding: 16px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #9aa4b5; }
+  .frame { aspect-ratio: 16 / 9; width: 100%; border-radius: 10px; overflow: hidden; background: #000; }
+  .frame iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+  .next { width: 70%; }
+  .navb { display: flex; gap: 8px; }
+  .navb button { flex: 1; padding: 12px; font-size: 18px; }
+  .notes { background: #222936; border-radius: 12px; padding: 14px 18px; overflow: auto; flex: 1; font-size: 18px; line-height: 1.45; }
+  .notes h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #9fb3d1; margin: 12px 0 4px; }
+  .notes h3:first-child { margin-top: 0; }
+  .notes ul { margin: 0; padding-left: 20px; }
+  .notes .sayl li { color: #fff; font-weight: 600; }
+  .hint { background: #4a3b1d; color: #ffe2a8; padding: 8px 14px; font-size: 14px; display: none; }
+</style>
+</head>
+<body>
+<div class="rbar">
+  <span class="ph" id="ph">–</span>
+  <span class="nr" id="nr"></span>
+  <span class="tm" id="tm">0:00</span>
+  <button id="bT">▶ Timer</button>
+  <button id="bR">↺</button>
+</div>
+<div class="hint" id="hint">Keine Präsentation gefunden – öffne die Präsentation (index.html) in einem anderen Fenster auf dem Beamer und drücke dort <b>R</b>. Bis dahin kannst du hier allein üben.</div>
+<div class="main">
+  <div class="col">
+    <div class="lbl">Aktuelle Folie (das sieht die Klasse)</div>
+    <div class="frame"><iframe id="fCur" title="Aktuelle Folie"></iframe></div>
+    <div class="navb"><button id="bPrev">← Zurück</button><button id="bNext">Weiter →</button></div>
+  </div>
+  <div class="col">
+    <div class="lbl">Nächste Folie</div>
+    <div class="frame next"><iframe id="fNext" title="Nächste Folie"></iframe></div>
+    <div class="lbl">Notizen</div>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/notes.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const phases = DATA.phasen;
+const fCur = $('#fCur'), fNext = $('#fNext');
+fCur.src = 'index.html?embed=1#1';
+fNext.src = 'index.html?embed=1#2';
+
+const total = NOTES.length;
+let state = { slide: 0, total, remaining: 0, running: false, phase: null };
+let connected = false;
+const bc = new BroadcastChannel('hatespeech-deck');
+
+const fmt = (sec) => { const neg = sec < 0; sec = Math.abs(Math.round(sec)); return (neg ? '+' : '') + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+// Folie im Vorschaufenster setzen – erst, wenn es fertig geladen ist
+const setHash = (frame, n) => {
+  frame.dataset.want = n;
+  if (frame.dataset.loaded) frame.contentWindow.location.hash = String(n);
+};
+[fCur, fNext].forEach((f) => f.addEventListener('load', () => {
+  f.dataset.loaded = 1;
+  if (f.dataset.want) f.contentWindow.location.hash = f.dataset.want;
+}));
+const li = (arr) => arr.map((x) => `<li>${x}</li>`).join('');
+
+let shown = -1;
+function render() {
+  const n = state.slide;
+  if (n !== shown) {
+    shown = n;
+    setHash(fCur, n + 1);
+    $('.next').style.visibility = n + 1 < total ? 'visible' : 'hidden';
+    if (n + 1 < total) setHash(fNext, n + 2);
+    const no = NOTES[n] || { say: [], do: [], info: [] };
+    $('#notes').innerHTML =
+      (no.say.length ? `<h3>Sagen</h3><ul class="sayl">${li(no.say)}</ul>` : '') +
+      (no.do.length ? `<h3>Tun</h3><ul>${li(no.do)}</ul>` : '') +
+      (no.info.length ? `<h3>Lösung / Text</h3><ul>${li(no.info)}</ul>` : '') || '<span style="color:#9aa4b5">Keine Notizen</span>';
+  }
+  const p = phases.find((x) => x.id === state.phase);
+  $('#ph').textContent = p ? `${p.name} · ${p.min} Min.` : '';
+  $('#nr').textContent = `Folie ${n + 1} / ${total}`;
+  $('#tm').textContent = fmt(state.remaining);
+  $('#tm').classList.toggle('over', state.remaining < 0);
+  $('#bT').textContent = state.running ? '❚❚ Timer' : '▶ Timer';
+}
+
+bc.onmessage = (e) => {
+  if (e.data.type !== 'state') return;
+  connected = true; $('#hint').style.display = 'none';
+  state = e.data; render();
+};
+bc.postMessage({ type: 'hello' });
+
+// Ohne Präsentation: allein üben (eigener Zustand)
+const phaseOf = (n) => { const doc = fCur.contentDocument; const s = doc && doc.querySelectorAll('.slide')[n]; return s ? s.dataset.phase : state.phase; };
+function local(cmd) {
+  if (cmd === 'next') state.slide = Math.min(state.slide + 1, total - 1);
+  if (cmd === 'prev') state.slide = Math.max(state.slide - 1, 0);
+  if (cmd === 'timer') state.running = !state.running;
+  const ph = phaseOf(state.slide);
+  if (cmd === 'reset' || ph !== state.phase) { state.phase = ph; const p = phases.find((x) => x.id === ph); if (p) state.remaining = p.min * 60; }
+  render();
+}
+const cmd = (c) => (connected ? bc.postMessage({ type: 'cmd', cmd: c }) : local(c));
+let lastT = performance.now();
+setInterval(() => { const t = performance.now(); if (!connected && state.running) { state.remaining -= (t - lastT) / 1000; render(); } lastT = t; }, 250);
+
+$('#bPrev').onclick = () => cmd('prev');
+$('#bNext').onclick = () => cmd('next');
+$('#bT').onclick = () => cmd('timer');
+$('#bR').onclick = () => cmd('reset');
+document.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (['arrowright', 'pagedown', ' '].includes(k)) { e.preventDefault(); cmd('next'); }
+  else if (['arrowleft', 'pageup'].includes(k)) { e.preventDefault(); cmd('prev'); }
+  else if (k === 't') cmd('timer');
+});
+setTimeout(() => { if (!connected) { $('#hint').style.display = 'block'; local('reset'); } }, 1200);
+render();
+</script>
+</body>
+</html>
