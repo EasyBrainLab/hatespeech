@@ -47,7 +47,7 @@
           <li>Frage beantworten – niemand sieht, wer was gewählt hat</li>
         </ol>
         <p class="muted" style="margin-top:1em">Particify-Code: <span class="codebox" data-fill="code"></span></p>
-        <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
+        <button class="btn res-btn" data-results="1">📊 Ergebnisse zeigen</button>
       </div>
       <div class="qr-box"><div data-qr></div><div class="url" data-fill="url"></div></div>
     </div>
@@ -149,7 +149,7 @@
         <h2>Was hilft wirklich gegen Hassrede?</h2>
         <p>Verteilt <b>100 Punkte</b> auf die Maßnahmen – je wirksamer, desto mehr Punkte.</p>
         <div class="chips" id="chips"></div>
-        <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
+        <button class="btn res-btn" data-results="2">📊 Ergebnisse zeigen</button>
       </div>
       <div class="qr-box"><div data-qr></div><div class="url">Code: <b data-fill="code"></b></div></div>
     </div>
@@ -170,7 +170,7 @@
     <h2>Könnt ihr die Leitfrage jetzt beantworten?</h2>
     <div class="big" data-fill="leitfrage" style="font-size:1.4em"></div>
     <p style="margin-top:1em">Schreibt <b>einen Satz</b> in Particify. Wir schauen uns eure Antworten gemeinsam an.</p>
-    <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
+    <button class="btn res-btn" data-results="3">📊 Ergebnisse zeigen</button>
   </section>
 
   <!-- 15 Abschluss -->
@@ -195,7 +195,7 @@
 <div class="results" id="results">
   <div class="res-bar">
     <b>Ergebnisse aus Particify</b>
-    <span class="res-hint">Erscheint eine Anmeldung? Einmal mit eurem Particify-Konto anmelden.</span>
+    <span class="res-hint">Taste <b>S</b> (erst ins Fenster klicken) startet bzw. stoppt die Abstimmung. Erscheint eine Anmeldung: einmal anmelden, Haken bei „Angemeldet bleiben“.</span>
     <a class="btn ghost" id="resTab" target="_blank" rel="noopener">In neuem Tab öffnen</a>
     <button class="btn" id="resClose">Zurück zur Folie ✕</button>
   </div>
@@ -342,16 +342,22 @@ $('#bRef').onclick = openRef;
 $('#bFull').onclick = fullscreen;
 // ---------- Particify-Ergebnisse direkt in der Präsentation ----------
 const pfCode = String(C.particifyCode || '').replace(/\D/g, '');
-const pfUrl = C.particifyPresent || (pfCode.length >= 4 ? `https://ars.particify.de/present/${pfCode}` : '');
-function toggleResults(on) {
+const pfBase = pfCode.length >= 4 ? `https://ars.particify.de/present/${pfCode}` : '';
+// Frage n der Fragenserie (1, 2, 3) direkt öffnen
+const pfUrl = (n) => !pfBase ? '' : (C.particifySerie && n ? `${pfBase}/questionnaire/${C.particifySerie}/${n}` : pfBase);
+// Welche Frage gehört zur aktuellen Folie?
+const curQuestion = () => { const b = $$('.slide')[cur]?.querySelector('[data-results]'); return b ? b.dataset.results : ''; };
+let pfShown = null;
+function toggleResults(on, n = curQuestion()) {
   $('#results').classList.toggle('on', on);
   if (!on) { window.focus(); return; }
-  $('#resEmpty').style.display = pfUrl ? 'none' : 'flex';
-  $('#resFrame').style.display = pfUrl ? 'block' : 'none';
-  $('#resTab').style.display = pfUrl ? '' : 'none';
-  if (pfUrl && !$('#resFrame').src) { $('#resFrame').src = pfUrl; $('#resTab').href = pfUrl; }
+  const url = pfUrl(n);
+  $('#resEmpty').style.display = url ? 'none' : 'flex';
+  $('#resFrame').style.display = url ? 'block' : 'none';
+  $('#resTab').style.display = url ? '' : 'none';
+  if (url && pfShown !== url) { $('#resFrame').src = url; $('#resTab').href = url; pfShown = url; }
 }
-$$('[data-results]').forEach((b) => b.addEventListener('click', () => toggleResults(true)));
+$$('[data-results]').forEach((b) => b.addEventListener('click', () => toggleResults(true, b.dataset.results)));
 $('#resClose').onclick = () => toggleResults(false);
 
 if (!EMBED) document.addEventListener('keydown', (e) => {
