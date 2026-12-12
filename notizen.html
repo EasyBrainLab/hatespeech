@@ -40,11 +40,8 @@
     <li>Laptop ohne Netz → <b>index.html</b> direkt aus dem Ordner auf dem Laptop öffnen (läuft offline)</li>
     <li>Umfrage → per Handzeichen</li>
     <li>Priorisierung → Handzeichen pro Maßnahme („Wer hält das für am wirksamsten?“)</li>
-    <li>Quiz → Fragen mündlich stellen (siehe unten)</li>
     <li>Exit-Ticket → 2–3 Schüler mündlich</li>
   </ul>
-  <h3>Quizfragen mit Lösung</h3>
-  <ol id="quizList"></ol>
 </section>
 
 <script src="js/data.js"></script>
@@ -70,7 +67,6 @@ const sel = document.getElementById('jump');
 DATA.phasen.forEach((p, pi) => sel.insertAdjacentHTML('beforeend', `<option value="p${pi}">${pi + 1} · ${p.name} (${p.min}′)</option>`));
 sel.insertAdjacentHTML('beforeend', '<option value="notfall">Notfallplan</option>');
 sel.addEventListener('change', (e) => document.getElementById(e.target.value).scrollIntoView({ behavior: 'smooth' }));
-document.getElementById('quizList').innerHTML = DATA.quiz.map((q) => `<li>${q.frage}<br><b>→ ${q.antworten[q.richtig]}</b></li>`).join('');
 </script>
 </body>
 </html>

@@ -5,14 +5,14 @@ window.DATA = {
   titel: "Hate Speech – Warum Worte verletzen",
   leitfrage: "Warum ist Hassrede so wirkungsvoll – und was hilft wirklich dagegen?",
 
-  // Zeitplan: 45 Minuten
+  // Zeitplan: 43 Minuten + 2 Minuten Puffer
   phasen: [
-    { id: "einstieg", name: "Einstieg", min: 5 },
-    { id: "input", name: "Input: Eskalationstreppe", min: 7 },
-    { id: "erarbeitung1", name: "Erarbeitung I", min: 10 },
-    { id: "sicherung1", name: "Sicherung I", min: 8 },
-    { id: "erarbeitung2", name: "Erarbeitung II", min: 9 },
-    { id: "sicherung2", name: "Sicherung II", min: 6 },
+    { id: "einstieg", name: "Einstieg", min: 5, info: "Umfrage und Leitfrage" },
+    { id: "input", name: "Was ist Hassrede?", min: 9, info: "Information und Eskalationstreppe" },
+    { id: "erarbeitung1", name: "Erarbeitung I", min: 8, info: "Kommentare zuordnen" },
+    { id: "sicherung1", name: "Sicherung I", min: 8, info: "Warum wirkt Hassrede so stark?" },
+    { id: "erarbeitung2", name: "Erarbeitung II", min: 8, info: "Was hilft wirklich?" },
+    { id: "abschluss", name: "Abschluss", min: 5, info: "Exit-Ticket" },
   ],
 
   umfrage: {
@@ -47,14 +47,18 @@ window.DATA = {
       warum: "richtet sich auch gegen die Helfer („Verräter“) und droht – wie im Text („Verräter am Volk“)" },
     { nr: 5, name: "Lena", text: "Pauschal über „die Nordheimer“ zu urteilen, ist unfair. Die Familien haben durch das Hochwasser ihr Zuhause verloren, und die Halle ist nur vorübergehend belegt. Lasst uns lieber überlegen, wie wir helfen können.", typ: "G",
       warum: "widerspricht der Hassrede, argumentiert, begründet und erklärt sachlich" },
-    { nr: 6, name: "tom.h", text: "Die Infos kamen viel zu spät und die Organisation war echt chaotisch. Aber die Familien können ja nichts dafür.", typ: "K",
-      warum: "deutliche Kritik an der Organisation, aber nicht gegen die Menschen gerichtet" },
   ],
 
   typen: {
-    H: { name: "Hassrede", kennzeichen: ["pauschal über eine Gruppe („die“, „alle“)", "abwertend, herabwürdigend", "stellt andere als Gefahr dar", "Aufruf oder Drohung", "kurz, scharf, emotional, kaum Sachinfo"] },
-    K: { name: "Harte, aber legitime Kritik", kennzeichen: ["kritisiert eine Entscheidung oder ein Verhalten", "nicht gegen Menschen als Gruppe", "hat einen sachlichen Grund", "darf auch verärgert sein"] },
-    G: { name: "Kultivierte Gegenrede", kennzeichen: ["widerspricht der Hassrede", "argumentiert, begründet, erklärt", "sachlich und respektvoll", "meist länger und ruhiger"] },
+    H: { name: "Hassrede", kurz: "gegen eine Gruppe, abwertend, „gefährlich“",
+      kennzeichen: ["pauschal über eine Gruppe („die“, „alle“)", "abwertend, herabwürdigend", "stellt andere als Gefahr dar", "oft Aufruf oder Drohung"],
+      bsp: "„Die aus Westdorf sind doch alle Betrüger. Die sollte man rauswerfen!“" },
+    K: { name: "Harte, aber legitime Kritik", kurz: "gegen eine Entscheidung, mit Grund",
+      kennzeichen: ["kritisiert eine Entscheidung oder ein Verhalten", "nicht gegen Menschen als Gruppe", "hat einen sachlichen Grund", "darf auch verärgert sein"],
+      bsp: "„Der Bürgermeister hat das echt schlecht erklärt. Das muss besser werden.“" },
+    G: { name: "Kultivierte Gegenrede", kurz: "widerspricht sachlich und erklärt",
+      kennzeichen: ["widerspricht der Hassrede", "argumentiert, begründet, erklärt", "sachlich und respektvoll"],
+      bsp: "„Man kann nicht alle aus einem Ort über einen Kamm scheren. Jeder Mensch ist anders.“" },
   },
 
   // 4-Seiten-Modell, analysiert an Kommentar 3
@@ -82,11 +86,11 @@ window.DATA = {
     name: "Paul Sailer-Wlasits",
     text: "„Die Metastasen des Hasses“ (zeit.de, 2019)",
     ebenen: [
-      { zeit: "langfristig", was: "Politische Bildung", info: "für den Autor die „wirksamste und günstigste“ Maßnahme" },
+      { zeit: "langfristig", was: "Politische Bildung", info: "am wirksamsten und am günstigsten – Menschen lernen, Hass zu erkennen" },
       { zeit: "mittelfristig", was: "Behutsame Gesetze", info: "aber Vorsicht: Gefahr für die Meinungsfreiheit – wer entscheidet, was Hassrede ist?" },
-      { zeit: "kurzfristig", was: "Vorbilder", info: "Politiker und Medien – kostet nichts und geht sofort" },
+      { zeit: "kurzfristig", was: "Gute Vorbilder", info: "Politiker, Medien, Influencer – kostet nichts und wirkt sofort" },
     ],
-    fazit: "Keine Maßnahme reicht allein (auch nicht nur strengere Strafen). Nur alle zusammen helfen – wie eine Therapie mit mehreren Bausteinen.",
+    fazit: "Keine Maßnahme reicht allein – auch nicht nur strengere Strafen. Nur alle zusammen helfen.",
     gegenrede: "Problem: Gegenrede argumentiert und erklärt – das ist langsamer und bekommt weniger Aufmerksamkeit als die „kurze, scharfe“ Hassrede.",
   },
 
@@ -100,9 +104,9 @@ window.DATA = {
     { frage: "Welche Seite des 4-Seiten-Modells ist bei Hassrede fast leer?",
       antworten: ["Die Beziehungsseite", "Der Appell", "Die Sachseite"],
       richtig: 2, erklaerung: "Hassrede enthält kaum Fakten. Stark sind dafür Beziehungsseite (Abwertung) und Appell (Aufruf)." },
-    { frage: "Was hilft laut dem Autor am besten gegen Hassrede?",
+    { frage: "Was hilft am besten gegen Hassrede?",
       antworten: ["Nur strengere Strafen", "Eine Kombination aus Bildung, behutsamen Gesetzen und Vorbildern", "Am besten gar nicht reagieren"],
-      richtig: 1, erklaerung: "Laut Sailer-Wlasits reicht keine Maßnahme allein. Nur das Zusammenspiel hilft." },
+      richtig: 1, erklaerung: "Keine Maßnahme reicht allein. Nur das Zusammenspiel hilft." },
   ],
 
   exitTicket: "Beantworte die Leitfrage in einem Satz: Warum ist Hassrede so wirkungsvoll – und was hilft dagegen?",

@@ -51,31 +51,13 @@
   <h1>Die Kommentarspalte</h1>
   <div class="ws-post"><b id="quelle"></b><br><span id="post"></span> <i style="color:#666" id="hinweis"></i></div>
 
-  <h2>Aufgabe 1 + 2: Ordnet jeden Kommentar zu und begründet kurz.</h2>
-  <div class="legend">
-    <span><b>H</b> = Hassrede</span><span><b>K</b> = harte, aber legitime Kritik</span><span><b>G</b> = kultivierte Gegenrede</span>
-  </div>
-  <div id="list"></div>
-  <div class="tipp"><b>Tipp:</b> Richtet sich der Kommentar gegen eine <i>Entscheidung</i> oder gegen <i>Menschen als Gruppe</i>? Wird jemand als Gefahr dargestellt?</div>
-</div>
+  <div class="tipp" id="kennz" style="margin-bottom:10px"></div>
 
-<div class="sheet">
-  <div class="head"><span>Deutsch · Hate Speech</span><span>Namen: ______________________________</span></div>
-  <h2 style="margin-top:0">Aufgabe 3: Analysiert Kommentar 3 mit dem 4-Seiten-Modell.</h2>
-  <p style="margin:4px 0" id="k3"></p>
-  <div class="vs">
-    <div></div><div class="f"><b>Sachseite</b><span class="sol" id="s0"></span></div><div></div>
-    <div class="f"><b>Selbstkundgabe</b><span class="sol" id="s1"></span></div>
-    <div class="center">Kommentar 3</div>
-    <div class="f"><b>Appell</b><span class="sol" id="s3"></span></div>
-    <div></div><div class="f"><b>Beziehungsseite</b><span class="sol" id="s2"></span></div><div></div>
-  </div>
-  <p style="margin-top:12px"><b>Welche Seite ist bei Hassrede besonders schwach, welche besonders stark?</b></p>
-  <div class="line"><span class="sol" id="fazit"></span></div>
-  <div class="line"></div>
+  <h2>Aufgabe: Ordnet jeden Kommentar zu (H, K oder G) und begründet kurz.</h2>
+  <div id="list"></div>
 
   <h2>Zusatz (für Schnelle): Schreibt eine kultivierte Gegenrede auf Kommentar 1.</h2>
-  <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+  <div class="line"></div><div class="line"></div><div class="line"></div>
 </div>
 
 <script src="js/data.js"></script>
@@ -93,10 +75,8 @@ document.getElementById('list').innerHTML = D.kommentare.map((k) => `
     </div>
     <div class="line">Begründung: <span class="sol">${H.esc(k.warum)}</span></div>
   </div>`).join('');
-const k3 = D.kommentare.find((k) => k.nr === D.vierSeiten.kommentarNr);
-document.getElementById('k3').textContent = `„${k3.text}“`;
-D.vierSeiten.seiten.forEach((s, i) => { document.getElementById('s' + i).textContent = s.text; });
-document.getElementById('fazit').textContent = D.vierSeiten.fazit;
+document.getElementById('kennz').innerHTML = '<b>Erinnerung:</b><br>' + ['H', 'K', 'G'].map((t) =>
+  `<b>${t} = ${D.typen[t].name}:</b> ${D.typen[t].kennzeichen.join(', ')}`).join('<br>');
 const btn = document.getElementById('solBtn');
 btn.addEventListener('click', () => {
   const on = document.body.classList.toggle('hide-sol');
