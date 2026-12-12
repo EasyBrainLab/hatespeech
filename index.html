@@ -47,6 +47,7 @@
           <li>Frage beantworten – niemand sieht, wer was gewählt hat</li>
         </ol>
         <p class="muted" style="margin-top:1em">Particify-Code: <span class="codebox" data-fill="code"></span></p>
+        <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
       </div>
       <div class="qr-box"><div data-qr></div><div class="url" data-fill="url"></div></div>
     </div>
@@ -148,6 +149,7 @@
         <h2>Was hilft wirklich gegen Hassrede?</h2>
         <p>Verteilt <b>100 Punkte</b> auf die Maßnahmen – je wirksamer, desto mehr Punkte.</p>
         <div class="chips" id="chips"></div>
+        <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
       </div>
       <div class="qr-box"><div data-qr></div><div class="url">Code: <b data-fill="code"></b></div></div>
     </div>
@@ -168,6 +170,7 @@
     <h2>Könnt ihr die Leitfrage jetzt beantworten?</h2>
     <div class="big" data-fill="leitfrage" style="font-size:1.4em"></div>
     <p style="margin-top:1em">Schreibt <b>einen Satz</b> in Particify. Wir schauen uns eure Antworten gemeinsam an.</p>
+    <button class="btn res-btn" data-results>📊 Ergebnisse zeigen</button>
   </section>
 
   <!-- 15 Abschluss -->
@@ -189,10 +192,21 @@
   </div>
 </div>
 
+<div class="results" id="results">
+  <div class="res-bar">
+    <b>Ergebnisse aus Particify</b>
+    <span class="res-hint">Erscheint eine Anmeldung? Einmal mit eurem Particify-Konto anmelden.</span>
+    <a class="btn ghost" id="resTab" target="_blank" rel="noopener">In neuem Tab öffnen</a>
+    <button class="btn" id="resClose">Zurück zur Folie ✕</button>
+  </div>
+  <iframe id="resFrame" title="Particify-Ergebnisse" allow="fullscreen; clipboard-write"></iframe>
+  <div class="res-empty" id="resEmpty"><div>Es ist noch kein Particify-Raum eingetragen.<br>Tragt den Raum-Code in <b>js/config.js</b> ein.</div></div>
+</div>
+
 <div class="overview" id="overview">
   <h2>Gliederung – Folie anklicken zum Springen</h2>
   <div class="ov-grid" id="ovGrid"></div>
-  <p class="ov-hint">Tasten: → / Leertaste weiter · ← zurück · T Timer · G Gliederung · R Referentenansicht · F Vollbild · Esc schließen</p>
+  <p class="ov-hint">Tasten: → / Leertaste weiter · ← zurück · T Timer · G Gliederung · R Referentenansicht · F Vollbild · E Ergebnisse · Esc schließen</p>
 </div>
 
 <script src="js/qrcode.js"></script>
@@ -326,8 +340,24 @@ $('#bTimer').onclick = toggleTimer;
 $('#bOverview').onclick = () => toggleOverview(!$('#overview').classList.contains('on'));
 $('#bRef').onclick = openRef;
 $('#bFull').onclick = fullscreen;
+// ---------- Particify-Ergebnisse direkt in der Präsentation ----------
+const pfCode = String(C.particifyCode || '').replace(/\D/g, '');
+const pfUrl = C.particifyPresent || (pfCode.length >= 4 ? `https://ars.particify.de/present/${pfCode}` : '');
+function toggleResults(on) {
+  $('#results').classList.toggle('on', on);
+  if (!on) { window.focus(); return; }
+  $('#resEmpty').style.display = pfUrl ? 'none' : 'flex';
+  $('#resFrame').style.display = pfUrl ? 'block' : 'none';
+  $('#resTab').style.display = pfUrl ? '' : 'none';
+  if (pfUrl && !$('#resFrame').src) { $('#resFrame').src = pfUrl; $('#resTab').href = pfUrl; }
+}
+$$('[data-results]').forEach((b) => b.addEventListener('click', () => toggleResults(true)));
+$('#resClose').onclick = () => toggleResults(false);
+
 if (!EMBED) document.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
+  if ($('#results').classList.contains('on')) { if (k === 'escape' || k === 'e') toggleResults(false); return; }
+  if (k === 'e') { toggleResults(true); return; }
   if (['arrowright', 'pagedown', ' '].includes(k)) { e.preventDefault(); show(cur + 1); }
   else if (['arrowleft', 'pageup'].includes(k)) { e.preventDefault(); show(cur - 1); }
   else if (k === 't') toggleTimer();
