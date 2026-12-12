@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hate Speech – Warum Worte verletzen</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="muted" style="margin:0 0 .3em;font-weight:600">Unterrichtsstunde Deutsch · 45 Minuten</p>
+    <h1 id="titel"></h1>
+    <div class="leitfrage-box"><span class="muted" style="font-weight:600">Leitfrage:</span> <span id="leitfrage"></span></div>
+  </header>
+
+  <div class="grid">
+    <a class="card tile" href="beamer.html"><h3>Beamer</h3><p>Die Stunde Phase für Phase, mit Timer</p></a>
+    <a class="card tile" href="schueler.html"><h3>Schüler-Seite</h3><p>Was die Klasse per QR-Code auf dem Handy sieht</p></a>
+    <a class="card tile" href="notizen.html"><h3>Notizen</h3><p>Ablauf, Lösungen und Notfallplan für uns</p></a>
+    <a class="card tile" href="arbeitsblatt.html"><h3>Arbeitsblatt</h3><p>Zum Ausdrucken, mit Lösung</p></a>
+    <a class="card tile" href="verlaufsplan.html"><h3>Verlaufsplanung</h3><p>Übersicht auf einer Seite</p></a>
+  </div>
+
+  <h2>Lernziele</h2>
+  <p>Die Schülerinnen und Schüler können …</p>
+  <ul>
+    <li>Hassrede anhand von Kennzeichen von harter, aber legitimer Kritik und von kultivierter Gegenrede unterscheiden,</li>
+    <li>erklären, wie Hassrede entsteht und warum sie oft wirkungsvoller ist als Gegenrede (auch mit dem 4-Seiten-Modell),</li>
+    <li>Maßnahmen gegen Hassrede bewerten und mit der Position von Paul Sailer-Wlasits vergleichen.</li>
+  </ul>
+
+  <h2 style="margin-top:1.4em">Ablauf</h2>
+  <table class="plan" id="plan"></table>
+
+  <p class="muted" style="margin-top:2em;font-size:.9rem">
+    Grundlage: Paul Sailer-Wlasits: „Die Metastasen des Hasses“ (zeit.de, 2019, Ausschnitt). Alle Beispiele in der Stunde sind ausgedacht.
+  </p>
+</div>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('titel').textContent = DATA.titel;
+document.getElementById('leitfrage').textContent = DATA.leitfrage;
+const inhalt = {
+  einstieg: 'Anonyme Umfrage per QR-Code: Wo seid ihr Hate Speech begegnet? → Leitfrage',
+  input: 'Eskalationstreppe gemeinsam ordnen: vom Wort zur Tat (nach Sailer-Wlasits)',
+  erarbeitung1: 'Partnerarbeit: 6 Kommentare zuordnen (Hassrede / Kritik / Gegenrede), Kommentar 3 mit dem 4-Seiten-Modell analysieren',
+  sicherung1: 'Auflösung, Kennzeichen, 4-Seiten-Modell → Leitfrage Teil 1: Warum ist Hassrede so wirkungsvoll?',
+  erarbeitung2: 'Maßnahmen per Particify priorisieren, Vergleich mit dem Autor, Diskussion → Leitfrage Teil 2',
+  sicherung2: 'Quiz auf dem Handy, Exit-Ticket: Leitfrage in einem Satz',
+};
+let t = 0;
+document.getElementById('plan').innerHTML = '<tr><th>Zeit</th><th>Phase</th><th>Inhalt</th></tr>' +
+  DATA.phasen.map((p) => { const r = `<tr><td>${t}–${t + p.min}′</td><td><b>${p.name}</b></td><td>${inhalt[p.id]}</td></tr>`; t += p.min; return r; }).join('');
+</script>
+</body>
+</html>

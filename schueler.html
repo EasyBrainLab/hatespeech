@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hate Speech – Mitmachen</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="student">
+<div class="wrap">
+  <h1 id="titel"></h1>
+  <div class="leitfrage-box" id="leitfrage" style="font-size:1rem"></div>
+
+  <div class="card">
+    <h2 style="font-size:1.15rem"><span class="num">1</span>Live-Abstimmungen</h2>
+    <p>Umfrage, Maßnahmen-Ranking und Exit-Ticket laufen über <b>Particify</b> – anonym, ohne Anmeldung.
+      Wir schalten die Fragen nacheinander frei. Lass Particify einfach offen.</p>
+    <p>Code: <span class="codebox" id="code" style="font-size:1.2rem"></span></p>
+    <a class="btn" id="plink" target="_blank" rel="noopener">Particify öffnen</a>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.15rem"><span class="num">2</span>Quiz <span class="muted" style="font-weight:400;font-size:.9rem">– erst, wenn wir es sagen</span></h2>
+    <p class="muted" style="margin:0">Tippe auf eine Antwort. Es wird nichts gespeichert.</p>
+    <div id="quiz"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <div class="card help">
+    <b>Hass im Netz erlebt?</b> Du bist nicht allein.<br>
+    HateAid: <a href="https://hateaid.org" target="_blank" rel="noopener">hateaid.org</a><br>
+    Nummer gegen Kummer: <a href="tel:116111">116 111</a> (kostenlos und anonym)
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+const D = DATA, C = CONFIG;
+document.getElementById('titel').textContent = D.titel;
+document.getElementById('leitfrage').textContent = 'Leitfrage: ' + D.leitfrage;
+document.getElementById('code').textContent = C.particifyCode;
+document.getElementById('plink').href = C.particifyLink;
+
+const quiz = document.getElementById('quiz');
+let correct = 0, answered = 0;
+quiz.innerHTML = D.quiz.map((q, qi) => `
+  <div class="q" data-q="${qi}">
+    <div class="frage">${qi + 1}. ${H.esc(q.frage)}</div>
+    ${q.antworten.map((a, ai) => `<button class="ans" data-a="${ai}">${H.esc(a)}</button>`).join('')}
+    <div class="erk">${H.esc(q.erklaerung)}</div>
+  </div>`).join('');
+
+quiz.querySelectorAll('.q').forEach((box) => {
+  const q = D.quiz[+box.dataset.q];
+  box.querySelectorAll('.ans').forEach((btn) => btn.addEventListener('click', () => {
+    if (box.classList.contains('done')) return;
+    box.classList.add('done');
+    const a = +btn.dataset.a;
+    box.querySelectorAll('.ans')[q.richtig].classList.add('right');
+    if (a === q.richtig) correct++; else btn.classList.add('wrong');
+    answered++;
+    if (answered === D.quiz.length) {
+      const s = document.getElementById('score');
+      s.textContent = `${correct} von ${D.quiz.length} richtig` + (correct === D.quiz.length ? ' – stark!' : '');
+      s.style.display = 'block';
+    }
+  }));
+});
+</script>
+</body>
+</html>
