@@ -8,7 +8,7 @@ window.NOTES = [
   { titel: 'Ablauf', say: ['„Das ist unser Ablauf für heute.“'], do: ['Nur ca. 30 Sekunden – nicht jede Phase erklären.'], info: [] },
 
   { titel: 'Umfrage', say: ['„Wo seid ihr Hate Speech schon begegnet? Scannt den QR-Code – die Umfrage ist anonym.“'],
-    do: ['In Particify Frage 1 (Umfrage) freischalten.', 'Nach ca. 2 Min. „📊 Ergebnisse zeigen“ klicken (Taste E).', 'Kurz kommentieren: „Hate Speech ist für fast alle Alltag.“'],
+    do: ['„📊 Ergebnisse zeigen“ klicken → ins Fenster klicken → Taste S (Abstimmung startet).', 'Nach ca. 2 Min.: S (stoppen), dann Leertaste (Diagramm). Zurück mit „Zurück zur Folie“.', 'Kurz kommentieren: „Hate Speech ist für fast alle Alltag.“'],
     info: ['Keine Namen, keine Details abfragen.'] },
 
   { titel: 'Leitfrage', say: ['Leitfrage vorlesen.', '„Am Ende der Stunde könnt ihr diese Frage beantworten.“'], do: [], info: [] },
@@ -41,7 +41,7 @@ window.NOTES = [
     info: ['Textbezug: Gegenrede ist „im Nachteil gegenüber der kurzen, scharfen, schneidenden Hassrede“ (Z. 99–104).', '→ Leitfrage Teil 1 beantwortet.'] },
 
   { titel: 'Was hilft? (Abstimmung)', say: ['„Was hilft eurer Meinung nach? Verteilt 100 Punkte.“'],
-    do: ['In Particify Frage 2 (Priorisierung) freischalten – 3 Min.', '„📊 Ergebnisse zeigen“ (Taste E): „Was hat bei euch gewonnen?“'],
+    do: ['„📊 Ergebnisse zeigen“ → ins Fenster klicken → S (starten), 3 Min. abstimmen lassen.', 'S (stoppen), Leertaste (Diagramm): „Was hat bei euch gewonnen?“'],
     info: ['Hier geht es um die Meinung der Klasse – die Information kommt auf der nächsten Folie.'] },
 
   { titel: 'Was hilft wirklich?', say: ['Die drei Ebenen kurz erklären, dann: „Seht ihr das genauso?“'],
@@ -49,7 +49,7 @@ window.NOTES = [
     info: ['Strafen allein reichen nicht (Z. 108 f.). Gesetze: Gefahr für die Meinungsfreiheit (Z. 70–85). Bildung am wirksamsten (Z. 61–63). Vorbilder kostenlos (Z. 85–94).', '→ Leitfrage Teil 2 beantwortet.'] },
 
   { titel: 'Exit-Ticket', say: ['„Beantwortet die Leitfrage in einem Satz.“'],
-    do: ['In Particify Frage 3 (Exit-Ticket) freischalten – 2 Min.', '„📊 Ergebnisse zeigen“ (Taste E), 2–3 Antworten vorlesen (anonym) und kurz würdigen.'], info: [] },
+    do: ['„📊 Ergebnisse zeigen“ → ins Fenster klicken → S (starten), 2 Min. schreiben lassen.', 'S (stoppen), Leertaste (Antworten zeigen), 2–3 vorlesen (anonym) und kurz würdigen.'], info: [] },
 
   { titel: 'Abschluss', say: ['Zusammenfassung vorlesen, auf die Hilfe-Angebote hinweisen, bedanken.'], do: [], info: [] },
 ];
