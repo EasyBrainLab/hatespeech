@@ -24,7 +24,7 @@ window.NOTES = [
   { titel: 'Hassrede, Kritik, Gegenrede', say: ['Die drei Spalten nacheinander erklären, jeweils das Beispiel vorlesen.', 'Wichtig: Kritik ist erlaubt! Hassrede richtet sich gegen Menschen als Gruppe.'],
     do: ['Ca. 3 Min. – das ist die Grundlage für das Arbeitsblatt.'], info: [] },
 
-  { titel: 'Arbeitsauftrag', say: ['„Jetzt seid ihr dran: Ordnet die 5 Kommentare zu und begründet kurz.“'],
+  { titel: 'Arbeitsauftrag', say: ['„Jetzt seid ihr dran: Nennt für jeden Kommentar die Art und erläutert eure Zuordnung mit einem Kennzeichen.“'],
     do: ['Arbeitsblätter verteilen (1 pro Paar).', 'Timer starten (T), herumgehen, helfen.', 'Wer früher fertig ist: Zusatzaufgabe (Gegenrede zu Kommentar 1).'],
     info: ['Lösung: 1 H · 2 K · 3 H · 4 H · 5 G'] },
 
@@ -36,15 +36,15 @@ window.NOTES = [
     do: ['Gemeinsam: Schüler nennen die Ebenen, ihr deckt sie auf. Fazit erscheint, wenn alle 4 offen sind.', 'Ca. 2 Min. Wenn die Zeit knapp ist: nur Sachebene und Beziehungsebene.'],
     info: ['Optional Axiome: Inhalts- und Beziehungsaspekt – bei Hassrede dominiert die Beziehung.'] },
 
-  { titel: 'Warum so wirkungsvoll?', say: ['„Welcher Kommentar bekommt wohl mehr Likes – 3 oder 5? Warum?“'],
+  { titel: 'Warum so wirkungsvoll?', say: ['„Welcher Kommentar bekommt wohl mehr Likes – 3 oder 5? Erklärt, warum.“'],
     do: ['Erst Schüler antworten lassen, dann „Auflösen“.'],
     info: ['Textbezug: Gegenrede ist „im Nachteil gegenüber der kurzen, scharfen, schneidenden Hassrede“ (Z. 99–104).', '→ Leitfrage Teil 1 beantwortet.'] },
 
-  { titel: 'Was hilft? (Abstimmung)', say: ['„Was hilft eurer Meinung nach? Verteilt 100 Punkte.“'],
+  { titel: 'Was hilft? (Abstimmung)', say: ['„Beurteilt die Maßnahmen: Was hilft eurer Meinung nach? Verteilt 100 Punkte.“'],
     do: ['„📊 Ergebnisse zeigen“ → ins Fenster klicken → S (starten), 3 Min. abstimmen lassen.', 'S (stoppen), Leertaste (Diagramm): „Was hat bei euch gewonnen?“'],
     info: ['Hier geht es um die Meinung der Klasse – die Information kommt auf der nächsten Folie.'] },
 
-  { titel: 'Was hilft wirklich?', say: ['Die drei Ebenen kurz erklären, dann: „Seht ihr das genauso?“'],
+  { titel: 'Was hilft wirklich?', say: ['Die drei Ebenen kurz erklären, dann: „Nehmt Stellung: Reicht eine Maßnahme allein?“'],
     do: ['Kurze Diskussion, 2–3 Meldungen reichen.'],
     info: ['Strafen allein reichen nicht (Z. 108 f.). Gesetze: Gefahr für die Meinungsfreiheit (Z. 70–85). Bildung am wirksamsten (Z. 61–63). Vorbilder kostenlos (Z. 85–94).', '→ Leitfrage Teil 2 beantwortet.'] },
 

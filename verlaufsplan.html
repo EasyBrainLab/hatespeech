@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verlaufsplanung – Hate Speech</title>
+<title>Verlaufsplan – Hate Speech</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
   body { background: #e9e7e1; }
   .tools { max-width: 297mm; margin: 20px auto 0; display: flex; gap: 10px; }
-  .sheet { width: 297mm; min-height: 210mm; margin: 16px auto; background: #fff; padding: 11mm 13mm; box-shadow: var(--shadow); font-size: 9.5pt; color: #111; }
-  .sheet h1 { font-size: 15pt; color: var(--accent); margin: 0 0 2px; }
-  .meta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px 24px; margin: 6px 0 9px; }
-  .meta p { margin: 0; }
-  .meta ul { margin: 2px 0 0; padding-left: 16px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { border: 1px solid #c9c6bd; padding: 4px 6px; text-align: left; vertical-align: top; }
-  th { background: var(--accent); color: #fff; font-weight: 600; }
-  td:first-child { white-space: nowrap; font-weight: 600; }
-  .foot { margin-top: 7px; font-size: 8.5pt; color: #555; }
+  .sheet { width: 297mm; min-height: 210mm; margin: 16px auto; background: #fff; padding: 10mm 13mm 9mm; box-shadow: var(--shadow);
+           font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #111; line-height: 1.3; }
+  .sheet h1 { font-size: 14pt; font-weight: bold; margin: 0 0 6px; color: #111; }
+  .kopf p { margin: 0 0 3px; }
+  .kopf .zeile { display: flex; gap: 40px; }
+  .kopf .zeile p:first-child { flex: 1; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { border: 1px solid #bbb; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #6f6f6f; color: #fff; font-weight: bold; }
+  td.z { white-space: nowrap; }
+  td p { margin: 0 0 2px; }
+  .fuss { display: flex; gap: 40px; margin-top: 8px; }
+  .fuss p { flex: 1; margin: 0; }
   @page { size: A4 landscape; margin: 0; }
   @media print { body { background: #fff; } .tools { display: none; } .sheet { margin: 0; box-shadow: none; } }
 </style>
@@ -25,34 +28,43 @@
 <body>
 <div class="tools"><button class="btn" onclick="print()">Drucken / als PDF speichern</button><a class="btn ghost" href="uebersicht.html">Zurück</a></div>
 <div class="sheet">
-  <h1>Verlaufsplanung: Hate Speech – Warum Worte verletzen</h1>
-  <div class="meta">
-    <div>
-      <p><b>Leitfrage:</b> Warum ist Hassrede so wirkungsvoll – und was hilft wirklich dagegen?</p>
-      <p><b>Grundlage:</b> Paul Sailer-Wlasits: „Die Metastasen des Hasses“ (zeit.de, 2019, Ausschnitt)</p>
-      <p><b>Kommunikationsmodelle:</b> 4-Seiten-Modell, Axiome</p>
-      <p><b>Namen:</b> ______________________________ &nbsp; <b>Dauer:</b> 45 Minuten</p>
+  <h1>Verlaufsplan</h1>
+  <div class="kopf">
+    <div class="zeile">
+      <p><b>Thema:</b> Hate Speech – warum Hassrede so wirkt und was dagegen hilft</p>
+      <p><b>Gruppe:</b> Theo und Ben</p>
     </div>
-    <div>
-      <b>Lernziele – die SuS können …</b>
-      <ul>
-        <li>Hassrede von legitimer Kritik und kultivierter Gegenrede unterscheiden,</li>
-        <li>erklären, wie Hassrede entsteht und warum sie wirkungsvoller ist als Gegenrede,</li>
-        <li>Maßnahmen gegen Hassrede bewerten.</li>
-      </ul>
-    </div>
+    <p><b>Sachtext</b> (Autor/in, Titel, Quelle, Jahr): Paul Sailer-Wlasits, „Die Metastasen des Hasses“, zeit.de (Ausschnitt, Buch S. 22 f.), 2019</p>
+    <p><b>Leitfrage der Stunde:</b> Warum ist Hassrede so wirkungsvoll – und was hilft wirklich dagegen?</p>
+    <p><b>Lernziel:</b> Am Ende der Stunde können die SuS Hassrede von Kritik und Gegenrede unterscheiden, erklären, warum Hassrede so wirkungsvoll ist, und beurteilen, welche Maßnahmen wirklich dagegen helfen.</p>
   </div>
   <table>
-    <tr><th>Zeit</th><th>Phase</th><th>Inhalt / Lehreraktivität</th><th>Schüleraktivität</th><th>Sozialform</th><th>Medien</th></tr>
-    <tr><td>0–5′</td><td>Einstieg</td><td>Begrüßung, Ablauf; anonyme Umfrage „Wo bist du Hate Speech begegnet?“; Leitfrage vorstellen</td><td>scannen QR-Code, stimmen ab</td><td>Plenum</td><td>Beamer, Handy (Particify)</td></tr>
-    <tr><td>5–14′</td><td>Was ist Hassrede?</td><td>Information: Definition und 3 Merkmale; Eskalationstreppe moderieren (vom Wort zur Tat); Information: Hassrede, Kritik, Gegenrede mit Kennzeichen und Beispielen</td><td>hören zu, ordnen die Treppe gemeinsam</td><td>Plenum</td><td>Beamer (interaktiv)</td></tr>
-    <tr><td>14–22′</td><td>Erarbeitung I</td><td>Arbeitsblatt austeilen, helfen</td><td>ordnen 5 ausgedachte Kommentare zu und begründen mit Kennzeichen</td><td>Partnerarbeit</td><td>Arbeitsblatt</td></tr>
-    <tr><td>22–30′</td><td>Sicherung I</td><td>Lösungen aufdecken; 4-Seiten-Modell gemeinsam an Kommentar 3; Impuls: „Welcher Kommentar bekommt mehr Likes?“</td><td>stellen Ergebnisse vor; beantworten Leitfrage Teil 1</td><td>Plenum</td><td>Beamer</td></tr>
-    <tr><td>30–38′</td><td>Erarbeitung II</td><td>Abstimmung starten; Information: lang-, mittel- und kurzfristige Maßnahmen; kurze Diskussion</td><td>verteilen 100 Punkte auf 5 Maßnahmen, diskutieren; Leitfrage Teil 2</td><td>Einzelarbeit, Plenum</td><td>Handy (Particify), Beamer</td></tr>
-    <tr><td>38–43′</td><td>Abschluss</td><td>Exit-Ticket freischalten, Antworten vorlesen, Zusammenfassung, Hilfe-Angebote</td><td>beantworten die Leitfrage in einem Satz</td><td>Einzelarbeit, Plenum</td><td>Handy, Beamer</td></tr>
-    <tr><td>43–45′</td><td>Puffer</td><td colspan="4">Reserve, falls eine Phase länger dauert</td></tr>
+    <colgroup><col style="width:7%"><col style="width:12%"><col style="width:47%"><col style="width:11%"><col style="width:15%"><col style="width:8%"></colgroup>
+    <tr><th>Zeit</th><th>Phase</th><th>Was passiert? (Lehrende / Lernende)</th><th>Sozialform</th><th>Material / Medien</th><th>Wer?</th></tr>
+    <tr><td class="z">0–5 Min.</td><td>Einstieg</td>
+      <td><p>L: begrüßen, Ablauf zeigen, anonyme Umfrage „Wo bist du Hate Speech schon begegnet?“ starten, Ergebnis zeigen, Leitfrage vorstellen</p><p>S: scannen den QR-Code und stimmen ab</p></td>
+      <td>Plenum</td><td>Smartboard, Handy (Particify)</td><td>Theo</td></tr>
+    <tr><td class="z">5–14 Min.</td><td>Information</td>
+      <td><p>L: erklären, was Hassrede ist (3 Merkmale), ordnen mit der Klasse die Eskalationstreppe „Vom Wort zur Tat“, stellen Kennzeichen von Hassrede, Kritik und Gegenrede mit Beispielen vor</p><p>S: hören zu, ordnen die Treppe gemeinsam</p></td>
+      <td>Plenum</td><td>Smartboard</td><td>Theo</td></tr>
+    <tr><td class="z">14–22 Min.</td><td>Erarbeitung I</td>
+      <td><p>L: Arbeitsblatt austeilen, Auftrag erklären, helfen</p><p>S: <b>AFB I:</b> nennen für 5 Kommentare die Art (H, K oder G) · <b>AFB II:</b> erläutern ihre Zuordnung mit einem Kennzeichen</p></td>
+      <td>Partnerarbeit</td><td>Arbeitsblatt</td><td>Ben (beide helfen)</td></tr>
+    <tr><td class="z">22–30 Min.</td><td>Sicherung I</td>
+      <td><p>L: Lösungen aufdecken, Impuls: „Welcher Kommentar bekommt mehr Likes?“</p><p>S: stellen Ergebnisse vor · <b>AFB II:</b> analysieren Kommentar 3 mit dem 4-Seiten-Modell und erklären, warum Hassrede mehr Aufmerksamkeit bekommt (Leitfrage Teil 1)</p></td>
+      <td>Plenum</td><td>Smartboard</td><td>Ben</td></tr>
+    <tr><td class="z">30–38 Min.</td><td>Erarbeitung II</td>
+      <td><p>L: Abstimmung starten, Ergebnis zeigen, dann lang-, mittel- und kurzfristige Maßnahmen erklären</p><p>S: <b>AFB III:</b> beurteilen 5 Maßnahmen (100 Punkte verteilen) und nehmen Stellung: Reicht eine Maßnahme allein? (Leitfrage Teil 2)</p></td>
+      <td>Einzelarbeit, Plenum</td><td>Handy (Particify), Smartboard</td><td>Theo</td></tr>
+    <tr><td class="z">38–43 Min.</td><td>Abschluss</td>
+      <td><p>L: Exit-Ticket freischalten, einige Antworten vorlesen, Zusammenfassung, Hilfe-Angebote nennen</p><p>S: beantworten die Leitfrage in einem Satz</p></td>
+      <td>Einzelarbeit, Plenum</td><td>Handy (Particify), Smartboard</td><td>Ben</td></tr>
+    <tr><td class="z">43–45 Min.</td><td>Puffer</td><td colspan="4">Reserve, falls eine Phase länger dauert</td></tr>
   </table>
-  <p class="foot">Alle Beispiele sind ausgedacht (fiktive Orte „Nordheim“/„Südheim“). Ausweichplan ohne Internet: Umfrage und Abstimmung per Handzeichen, Exit-Ticket mündlich. Grundsatz: Erst Information, dann Aufgabe.</p>
+  <div class="fuss">
+    <p><b>Kürzungsoption:</b> Eskalationstreppe nur zeigen statt gemeinsam ordnen und beim 4-Seiten-Modell nur Sach- und Beziehungsebene besprechen (spart ca. 4 Min.)</p>
+    <p><b>Zusatzaufgabe:</b> Schreibt eine kultivierte Gegenrede auf Kommentar 1 (Arbeitsblatt, für Schnelle)</p>
+  </div>
 </div>
 </body>
 </html>
