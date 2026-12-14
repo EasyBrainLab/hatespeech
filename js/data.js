@@ -5,14 +5,13 @@ window.DATA = {
   titel: "Hate Speech – Warum Worte verletzen",
   leitfrage: "Warum ist Hassrede so wirkungsvoll – und was hilft wirklich dagegen?",
 
-  // Zeitplan: 43 Minuten + 2 Minuten Puffer
+  // Zeitplan: 43 Minuten + 2 Minuten Reserve
   phasen: [
-    { id: "einstieg", name: "Einstieg", min: 5, info: "Umfrage und Leitfrage" },
-    { id: "input", name: "Was ist Hassrede?", min: 9, info: "Information und Eskalationstreppe" },
-    { id: "erarbeitung1", name: "Erarbeitung I", min: 8, info: "Kommentare zuordnen" },
-    { id: "sicherung1", name: "Sicherung I", min: 8, info: "Warum wirkt Hassrede so stark?" },
-    { id: "erarbeitung2", name: "Erarbeitung II", min: 8, info: "Was hilft wirklich?" },
-    { id: "abschluss", name: "Abschluss", min: 5, info: "Exit-Ticket" },
+    { id: "einstieg", name: "Einstieg", min: 7, info: "Was ist Hate Speech? Umfrage und Leitfrage" },
+    { id: "erkennen", name: "Hassrede erkennen", min: 13, info: "Information, Aufgabe 1, Besprechung" },
+    { id: "verstehen", name: "Warum wirkt sie?", min: 10, info: "Treppe, Aufgabe 2, Leitfrage Teil 1" },
+    { id: "helfen", name: "Was hilft?", min: 8, info: "Abstimmung, Information, Leitfrage Teil 2" },
+    { id: "abschluss", name: "Abschluss", min: 5, info: "Exit-Ticket und Zusammenfassung" },
   ],
 
   umfrage: {

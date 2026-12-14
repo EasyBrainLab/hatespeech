@@ -83,3 +83,13 @@ body.embed .toolbar { display: none; }
 .res-bar .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .6); }
 .results iframe { flex: 1; width: 100%; border: 0; }
 .res-empty { flex: 1; display: none; align-items: center; justify-content: center; text-align: center; font-size: 22px; color: #555; line-height: 1.6; }
+
+/* Unterrichts-Elemente: Aufgabenkopf und kurzer Verständnis-Check */
+.auftrag-kopf { display: flex; gap: 10px; margin-bottom: 14px; font-size: 20px; }
+.auftrag-kopf span { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 14px; font-weight: 600; }
+.auftrag-kopf span:first-child { background: var(--accent); color: #fff; }
+.deck .check { margin-top: .7em; font-size: .78em; background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; padding: .5em .8em; display: flex; flex-wrap: wrap; align-items: center; gap: .3em .7em; }
+.deck .check .btn { font-size: .8em; padding: .2em .7em; }
+.deck .check .reveal { width: 100%; }
+.deck .slide .agenda b { font-size: 28px; }
+.deck .slide .agenda span { font-size: 20px; }

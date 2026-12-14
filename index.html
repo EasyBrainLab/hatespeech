@@ -28,11 +28,22 @@
     <h1 data-fill="titel"></h1>
   </section>
 
-  <!-- 2 Ablauf -->
-  <section class="slide" data-phase="einstieg" data-title="Ablauf">
-    <div class="kicker">Heute</div>
-    <h2>Unser Ablauf</h2>
-    <ol class="agenda" id="agenda"></ol>
+  <!-- 2 Was ist Hate Speech? (erst Klasse fragen, dann erklären) -->
+  <section class="slide" data-phase="einstieg" data-title="Was ist Hate Speech?">
+    <div class="kicker">Einstieg · Was wisst ihr schon?</div>
+    <h2>Was ist eigentlich Hate Speech?</h2>
+    <p class="muted" style="margin-top:-.3em">Was versteht ihr darunter? Kennt ihr Beispiele?</p>
+    <button class="btn ghost" data-reveal="defi" style="align-self:flex-start;font-size:.75em">Erklärung zeigen</button>
+    <div class="reveal" id="defi">
+      <div class="leitfrage-box" style="font-size:1em;margin:.3em 0 .8em">
+        Hate Speech (Hassrede): Menschen werden wegen ihrer (angeblichen) <u>Gruppe</u> <u>abgewertet</u> und als <u>Gefahr</u> dargestellt.
+      </div>
+      <div class="ebenen">
+        <div class="ebene"><div class="zeit">Merkmal 1</div><h3>Schublade</h3><p>Alle aus einer Gruppe werden gleich behandelt: „die“, „alle“</p></div>
+        <div class="ebene"><div class="zeit">Merkmal 2</div><h3>Abwertung</h3><p>Die Gruppe wird schlechtgemacht und beleidigt</p></div>
+        <div class="ebene"><div class="zeit">Merkmal 3</div><h3>Gefahr</h3><p>Die Gruppe wird als Bedrohung dargestellt – oft mit Aufruf, etwas gegen sie zu tun</p></div>
+      </div>
+    </div>
   </section>
 
   <!-- 3 Umfrage -->
@@ -53,30 +64,54 @@
     </div>
   </section>
 
-  <!-- 4 Leitfrage -->
+  <!-- 4 Leitfrage + Weg durch die Stunde -->
   <section class="slide" data-phase="einstieg" data-title="Leitfrage">
     <div class="kicker">Unsere Leitfrage für heute</div>
     <div class="big" data-fill="leitfrage"></div>
-    <p class="muted" style="margin-top:1.4em">Am Ende der Stunde könnt ihr diese Frage beantworten.</p>
+    <p class="muted" style="margin:1em 0 .5em">Am Ende der Stunde könnt ihr diese Frage beantworten. So gehen wir vor:</p>
+    <ol class="agenda" style="grid-template-columns:1fr 1fr 1fr">
+      <li><span class="n">1</span><div><b>Erkennen</b><span>Was ist Hassrede – und was nicht?</span></div></li>
+      <li><span class="n">2</span><div><b>Verstehen</b><span>Warum wirkt Hassrede so stark?</span></div></li>
+      <li><span class="n">3</span><div><b>Handeln</b><span>Was hilft wirklich dagegen?</span></div></li>
+    </ol>
   </section>
 
-  <!-- 5 Was ist Hassrede? -->
-  <section class="slide" data-phase="input" data-title="Was ist Hassrede?">
-    <div class="kicker">Information</div>
-    <h2>Was ist Hassrede?</h2>
-    <div class="leitfrage-box" style="font-size:1.05em;margin:0 0 1em">
-      Hassrede (Hate Speech): Menschen werden wegen ihrer (angeblichen) <u>Gruppe</u> <u>abgewertet</u> und als <u>Gefahr</u> dargestellt.
-    </div>
-    <div class="ebenen">
-      <div class="ebene"><div class="zeit">Merkmal 1</div><h3>Schublade</h3><p>Alle aus einer Gruppe werden gleich behandelt: „die“, „alle“</p></div>
-      <div class="ebene"><div class="zeit">Merkmal 2</div><h3>Abwertung</h3><p>Die Gruppe wird schlechtgemacht und beleidigt</p></div>
-      <div class="ebene"><div class="zeit">Merkmal 3</div><h3>Gefahr</h3><p>Die Gruppe wird als Bedrohung dargestellt – oft mit Aufruf, etwas gegen sie zu tun</p></div>
+  <!-- 5 Information: Hassrede, Kritik, Gegenrede + kurzer Check -->
+  <section class="slide" data-phase="erkennen" data-title="Hassrede, Kritik, Gegenrede">
+    <div class="kicker">Information · das braucht ihr für die Aufgabe</div>
+    <h2>Hassrede, Kritik oder Gegenrede?</h2>
+    <div class="kennz" id="kennz"></div>
+    <div class="check">
+      <b>Kurzer Check:</b> „Die Stadt hat das mit der Halle echt schlecht geplant.“ – Hassrede?
+      <button class="btn ghost" data-reveal="check1">Auflösen</button>
+      <span class="reveal" id="check1">Nein – das ist <b>Kritik</b> an einer Entscheidung, nicht an Menschen.</span>
     </div>
   </section>
 
-  <!-- 6 Eskalationstreppe -->
-  <section class="slide" data-phase="input" data-title="Eskalationstreppe">
-    <div class="kicker">Gemeinsam</div>
+  <!-- 6 Aufgabe 1 -->
+  <section class="slide" data-phase="erkennen" data-title="Aufgabe 1">
+    <div class="auftrag-kopf"><span>Aufgabe 1</span><span>👥 Partnerarbeit</span><span>⏱ 6 Minuten</span><span>📄 Arbeitsblatt, Vorderseite</span></div>
+    <h2>Die Kommentarspalte</h2>
+    <div class="post" style="max-width:38em"><div class="src" data-fill="postQuelle"></div><div data-fill="post"></div></div>
+    <ol class="steps">
+      <li>Lest die 5 Kommentare auf dem Arbeitsblatt.</li>
+      <li><b>Nennt</b> für jeden Kommentar die Art: <span class="tag H">H</span> Hassrede · <span class="tag K">K</span> Kritik · <span class="tag G">G</span> Gegenrede.</li>
+      <li><b>Erläutert</b> eure Zuordnung jeweils mit einem Kennzeichen.</li>
+    </ol>
+    <div class="callout" id="spick" style="font-size:.8em"></div>
+    <p class="muted" style="font-size:.7em;margin:.5em 0 0">Schon fertig? Zusatzaufgabe unten auf dem Arbeitsblatt.</p>
+  </section>
+
+  <!-- 7 Besprechung Aufgabe 1 -->
+  <section class="slide" data-phase="erkennen" data-title="Besprechung Aufgabe 1">
+    <div class="kicker">Besprechung · Ein Paar nennt seine Lösung und begründet – dann decken wir auf</div>
+    <h2>Wie habt ihr entschieden?</h2>
+    <div class="comments" id="comments"></div>
+  </section>
+
+  <!-- 8 Eskalationstreppe (Schüler an der Tafel) -->
+  <section class="slide" data-phase="verstehen" data-title="Vom Wort zur Tat">
+    <div class="kicker">Gemeinsam · Wer kommt nach vorne und ordnet?</div>
     <h2>Vom Wort zur Tat – was kommt zuerst?</h2>
     <div class="treppe-wrap" style="margin-top:.2em">
       <div class="pool" id="pool"></div>
@@ -90,45 +125,19 @@
     <div class="callout reveal" id="treppeFazit" style="margin-top:.6em">Hass steigert sich Schritt für Schritt und bremst sich nicht selbst – aus Worten können Taten werden.</div>
   </section>
 
-  <!-- 7 Drei Arten -->
-  <section class="slide" data-phase="input" data-title="Hassrede, Kritik, Gegenrede">
-    <div class="kicker">Information</div>
-    <h2>Hassrede, Kritik oder Gegenrede?</h2>
-    <div class="kennz" id="kennz"></div>
-  </section>
-
-  <!-- 8 Arbeitsauftrag -->
-  <section class="slide" data-phase="erarbeitung1" data-title="Arbeitsauftrag">
-    <div class="kicker">Partnerarbeit · Arbeitsblatt</div>
-    <h2>Jetzt seid ihr dran: die Kommentarspalte</h2>
-    <div class="post" style="max-width:38em"><div class="src" data-fill="postQuelle"></div><div data-fill="post"></div></div>
-    <ol class="steps">
-      <li>Lest die 5 Kommentare auf dem Arbeitsblatt.</li>
-      <li><b>Nennt</b> für jeden Kommentar die Art: <span class="tag H">H</span> Hassrede · <span class="tag K">K</span> Kritik · <span class="tag G">G</span> Gegenrede.</li>
-      <li><b>Erläutert</b> eure Zuordnung jeweils mit einem Kennzeichen.</li>
-    </ol>
-    <div class="callout" id="spick" style="font-size:.8em"></div>
-  </section>
-
-  <!-- 9 Auflösung -->
-  <section class="slide" data-phase="sicherung1" data-title="Auflösung">
-    <div class="kicker">Auflösung · anklicken</div>
-    <h2>Wie habt ihr zugeordnet?</h2>
-    <div class="comments" id="comments"></div>
-  </section>
-
-  <!-- 10 4-Seiten-Modell -->
-  <section class="slide" data-phase="sicherung1" data-title="4-Seiten-Modell">
-    <div class="kicker">Gemeinsam · 4-Seiten-Modell · anklicken</div>
+  <!-- 9 Aufgabe 2: 4-Seiten-Modell -->
+  <section class="slide" data-phase="verstehen" data-title="Aufgabe 2">
+    <div class="auftrag-kopf"><span>Aufgabe 2</span><span>👥 Partnerarbeit</span><span>⏱ 3 Minuten</span><span>📄 Arbeitsblatt, Rückseite</span></div>
     <h2>Analysiert Kommentar 3 mit dem 4-Seiten-Modell</h2>
     <div class="post" id="k3" style="font-weight:600"></div>
+    <p class="muted" style="font-size:.7em;margin:.2em 0 .4em">Erst selbst auf dem Arbeitsblatt – dann vergleichen wir hier (Felder anklicken).</p>
     <div class="quadrat" id="quadrat"></div>
     <div class="callout reveal" id="vsFazit"></div>
   </section>
 
-  <!-- 11 Warum so wirkungsvoll -->
-  <section class="slide" data-phase="sicherung1" data-title="Warum so wirkungsvoll?">
-    <div class="kicker">Erster Teil der Leitfrage</div>
+  <!-- 10 Warum so wirkungsvoll? -->
+  <section class="slide" data-phase="verstehen" data-title="Warum so wirkungsvoll?">
+    <div class="kicker">Besprecht kurz mit eurem Nachbarn · 1 Minute</div>
     <h2>Welcher Kommentar bekommt wohl die meisten Likes?</h2>
     <p class="muted" style="margin-top:-.4em">Kommentar 3 oder Kommentar 5? <b>Erklärt</b>, warum.</p>
     <button class="btn ghost" data-reveal="warum" style="align-self:flex-start;font-size:.75em">Auflösen</button>
@@ -137,15 +146,15 @@
         <div class="ebene"><div class="zeit">Hassrede</div><h3>kurz · scharf · emotional</h3><p>erzeugt sofort Aufmerksamkeit</p></div>
         <div class="ebene"><div class="zeit">Gegenrede</div><h3>argumentiert · begründet · erklärt</h3><p>braucht mehr Zeit und Worte – und ist dadurch im Nachteil</p></div>
       </div>
-      <div class="callout">✓ <b>Leitfrage, Teil 1:</b> Hassrede ist so wirkungsvoll, weil sie kurz, scharf und emotional ist und dadurch mehr Aufmerksamkeit bekommt als sachliche Gegenrede.</div>
+      <div class="callout">✍️ <b>Schreibt Teil 1 der Antwort auf euer Arbeitsblatt:</b> Hassrede ist so wirkungsvoll, weil …</div>
     </div>
   </section>
 
-  <!-- 12 Was hilft? (Particify) -->
-  <section class="slide" data-phase="erarbeitung2" data-title="Was hilft? (Abstimmung)">
+  <!-- 11 Was hilft? (Abstimmung) -->
+  <section class="slide" data-phase="helfen" data-title="Was hilft? (Abstimmung)">
     <div class="two">
       <div>
-        <div class="kicker">Particify · eure Meinung</div>
+        <div class="kicker">Einzelarbeit · Particify · 2 Minuten</div>
         <h2>Was hilft wirklich gegen Hassrede?</h2>
         <p><b>Beurteilt</b> die Maßnahmen: Verteilt <b>100 Punkte</b> – je wirksamer, desto mehr Punkte.</p>
         <div class="chips" id="chips"></div>
@@ -155,27 +164,31 @@
     </div>
   </section>
 
-  <!-- 13 Was hilft wirklich -->
-  <section class="slide" data-phase="erarbeitung2" data-title="Was hilft wirklich?">
+  <!-- 12 Was hilft wirklich? -->
+  <section class="slide" data-phase="helfen" data-title="Was hilft wirklich?">
     <div class="kicker">Information</div>
     <h2>Was hilft wirklich?</h2>
     <div class="ebenen" id="ebenen"></div>
-    <div class="callout" data-fill="autorFazit"></div>
-    <p style="margin:.7em 0 0"><b>Nehmt Stellung:</b> Reicht eine Maßnahme allein? &nbsp;<span class="muted">✓ Leitfrage, Teil 2</span></p>
+    <p style="margin:.7em 0 .3em"><b>Nehmt Stellung:</b> Reicht eine Maßnahme allein?</p>
+    <button class="btn ghost" data-reveal="fazit2" style="align-self:flex-start;font-size:.75em">Fazit zeigen</button>
+    <div class="reveal" id="fazit2">
+      <div class="callout" data-fill="autorFazit"></div>
+      <p class="muted" style="margin:.3em 0 0;font-size:.75em">✍️ Schreibt Teil 2 der Antwort auf euer Arbeitsblatt: Gegen Hassrede hilft …</p>
+    </div>
   </section>
 
-  <!-- 14 Exit-Ticket -->
+  <!-- 13 Exit-Ticket -->
   <section class="slide" data-phase="abschluss" data-title="Exit-Ticket">
-    <div class="kicker">Exit-Ticket · Particify</div>
-    <h2>Könnt ihr die Leitfrage jetzt beantworten?</h2>
+    <div class="kicker">Exit-Ticket · Einzelarbeit · Particify · 2 Minuten</div>
+    <h2>Was habt ihr heute gelernt?</h2>
     <div class="big" data-fill="leitfrage" style="font-size:1.4em"></div>
-    <p style="margin-top:1em">Schreibt <b>einen Satz</b> in Particify. Wir schauen uns eure Antworten gemeinsam an.</p>
+    <p style="margin-top:1em">Beantwortet die Leitfrage in <b>einem Satz</b> – in euren eigenen Worten.</p>
     <button class="btn res-btn" data-results="3">📊 Ergebnisse zeigen</button>
   </section>
 
-  <!-- 15 Abschluss -->
+  <!-- 14 Abschluss -->
   <section class="slide" data-phase="abschluss" data-title="Abschluss">
-    <div class="kicker">Zusammenfassung</div>
+    <div class="kicker">Das nehmen wir mit</div>
     <h2>Danke fürs Mitmachen!</h2>
     <div class="leitfrage-box" style="font-size:1em">
       Hassrede wirkt, weil sie kurz, scharf und emotional ist und Aufmerksamkeit erzeugt. Dagegen hilft keine Maßnahme allein –
@@ -233,7 +246,6 @@ const fill = {
 $$('[data-fill]').forEach((el) => { el.textContent = fill[el.dataset.fill]; });
 $$('[data-qr]').forEach((el) => { el.innerHTML = H.qrSvg(H.studentUrl()); });
 
-$('#agenda').innerHTML = D.phasen.map((p, i) => `<li><span class="n">${i + 1}</span><div><b>${p.name}</b><span>${p.info}</span></div></li>`).join('');
 
 $('#comments').innerHTML = D.kommentare.map((k) => `
   <div class="comment ${k.typ}">

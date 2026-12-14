@@ -29,6 +29,9 @@
   .sol { color: var(--accent); font-style: italic; }
   .hide-sol .sol, .hide-sol .boxes span.x { color: transparent; background: transparent; border-color: #555; }
   .hide-sol .boxes span.x { color: #555; }
+  .vs2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .vs2 .f { border: 1.5px solid #888; border-radius: 10px; padding: 8px 10px; min-height: 34mm; font-size: 10pt; }
+  .vs2 .f b { color: var(--accent); display: block; margin-bottom: 4px; }
   .tipp { background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; font-size: 10pt; margin-top: 10px; }
   @page { size: A4; margin: 0; }
   @media print {
@@ -53,11 +56,29 @@
 
   <div class="tipp" id="kennz" style="margin-bottom:10px"></div>
 
-  <h2>1. Nennt für jeden Kommentar die Art (H, K oder G).<br>2. Erläutert eure Zuordnung jeweils mit einem Kennzeichen.</h2>
+  <h2>Aufgabe 1 (Partnerarbeit):<br>a) Nennt für jeden Kommentar die Art (H, K oder G).<br>b) Erläutert eure Zuordnung jeweils mit einem Kennzeichen.</h2>
   <div id="list"></div>
 
   <h2>Zusatz (für Schnelle): Schreibt eine kultivierte Gegenrede auf Kommentar 1.</h2>
   <div class="line"></div><div class="line"></div><div class="line"></div>
+</div>
+
+<div class="sheet">
+  <div class="head"><span>Deutsch · Hate Speech · Rückseite</span><span>Namen: ______________________________</span></div>
+  <h1>Warum wirkt Hassrede so stark?</h1>
+
+  <h2>Aufgabe 2 (Partnerarbeit): Analysiert Kommentar 3 mit dem 4-Seiten-Modell.</h2>
+  <div class="ws-post" id="k3ws"></div>
+  <div class="vs2" id="vs2"></div>
+
+  <h2>Unser Ergebnis zur Leitfrage</h2>
+  <p style="margin:0 0 6px"><i id="lf"></i></p>
+  <p style="margin:10px 0 0"><b>Teil 1:</b> Hassrede ist so wirkungsvoll, weil …</p>
+  <div class="line"><span class="sol">sie kurz, scharf und emotional ist und dadurch mehr Aufmerksamkeit bekommt als sachliche Gegenrede.</span></div>
+  <div class="line"></div><div class="line"></div>
+  <p style="margin:14px 0 0"><b>Teil 2:</b> Gegen Hassrede hilft …</p>
+  <div class="line"><span class="sol">keine Maßnahme allein, sondern nur alles zusammen: Bildung, behutsame Gesetze und gute Vorbilder.</span></div>
+  <div class="line"></div><div class="line"></div>
 </div>
 
 <script src="js/data.js"></script>
@@ -77,6 +98,11 @@ document.getElementById('list').innerHTML = D.kommentare.map((k) => `
   </div>`).join('');
 document.getElementById('kennz').innerHTML = '<b>Erinnerung:</b><br>' + ['H', 'K', 'G'].map((t) =>
   `<b>${t} = ${D.typen[t].name}:</b> ${D.typen[t].kennzeichen.join(', ')}`).join('<br>');
+const k3 = D.kommentare.find((k) => k.nr === D.vierSeiten.kommentarNr);
+document.getElementById('k3ws').innerHTML = `<b>Kommentar ${k3.nr} · ${H.esc(k3.name)}:</b> „${H.esc(k3.text)}“`;
+document.getElementById('vs2').innerHTML = D.vierSeiten.seiten.map((x) =>
+  `<div class="f"><b>${x.seite}</b><span class="sol">${H.esc(x.text)}</span></div>`).join('');
+document.getElementById('lf').textContent = 'Leitfrage: ' + D.leitfrage;
 const btn = document.getElementById('solBtn');
 btn.addEventListener('click', () => {
   const on = document.body.classList.toggle('hide-sol');
