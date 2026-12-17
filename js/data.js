@@ -40,7 +40,7 @@ window.DATA = {
       warum: "pauschal („alle gleich“), wertet eine ganze Gruppe ab, keine Sachinfo" },
     { nr: 2, name: "S. Krüger", text: "Ich finde, die Stadt hätte uns vorher informieren müssen. Die Sporthalle ist jetzt zwei Monate gesperrt und unser Training fällt aus. Das ärgert mich.", typ: "K",
       warum: "kritisiert eine Entscheidung der Stadt, nicht die Menschen; nennt einen sachlichen Grund" },
-    { nr: 3, name: "suedheim_first", text: "Erst kommen 40, dann 400. Die übernehmen unsere Stadt! Wer jetzt nichts tut, ist selbst schuld.", typ: "H",
+    { nr: 3, name: "südheim_first", text: "Erst kommen 40, dann 400. Die übernehmen unsere Stadt! Wer jetzt nichts tut, ist selbst schuld.", typ: "H",
       warum: "stellt die Gruppe als Gefahr dar, Panikmache ohne Beleg, Aufruf zum Handeln" },
     { nr: 4, name: "RealTalk99", text: "Und alle, die den Nordheimern helfen, sind Verräter an Südheim. Merkt euch ihre Namen!", typ: "H",
       warum: "richtet sich auch gegen die Helfer („Verräter“) und droht – wie im Text („Verräter am Volk“)" },
