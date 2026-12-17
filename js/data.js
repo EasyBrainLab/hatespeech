@@ -29,8 +29,9 @@ window.DATA = {
   ],
 
   szenario: {
+    situation: "Stellt euch vor: Ein schweres Hochwasser hat in der Kleinstadt Nordheim viele Häuser zerstört. 40 Familien haben im Moment kein Zuhause mehr. Die Nachbarstadt Südheim nimmt sie auf und bringt sie für zwei Monate in ihrer Sporthalle unter. Solange fällt dort der Vereinssport aus. Die Lokalzeitung „Südheimer Stadtkurier“ postet die Nachricht auf Instagram – und darunter wird heftig kommentiert.",
     quelle: "Südheimer Stadtkurier",
-    post: "Nach dem Hochwasser: 40 Familien aus Nordheim kommen vorübergehend in der Südheimer Sporthalle unter.",
+    post: "Nach dem Hochwasser: 40 Familien aus Nordheim kommen vorübergehend in der Südheimer Sporthalle unter. Die Halle ist deshalb für zwei Monate für den Vereinssport gesperrt.",
     hinweis: "Nordheim und Südheim sind ausgedacht.",
   },
 

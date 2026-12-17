@@ -20,7 +20,7 @@ window.NOTES = [
   { titel: 'Hassrede, Kritik, Gegenrede', say: ['Die drei Spalten kurz erklären, jeweils das Beispiel vorlesen.', 'Wichtig: Kritik ist erlaubt! Hassrede richtet sich gegen Menschen als Gruppe.', 'Kurzer Check: Satz vorlesen, Klasse antworten lassen, dann „Auflösen“.'],
     do: ['Ca. 3 Min. – das ist die Grundlage für Aufgabe 1.', 'Fragen klären, bevor die Aufgabe startet.'], info: [] },
 
-  { titel: 'Aufgabe 1', say: ['„Jetzt seid ihr dran: Nennt für jeden Kommentar die Art und erläutert eure Zuordnung mit einem Kennzeichen. Ihr habt 6 Minuten.“'],
+  { titel: 'Aufgabe 1', say: ['Kurz die Situation erzählen: Hochwasser in Nordheim, 40 Familien ziehen für zwei Monate in die Südheimer Sporthalle, der Vereinssport fällt aus, die Zeitung postet das auf Instagram.', '„Jetzt seid ihr dran: Nennt für jeden Kommentar die Art und erläutert eure Zuordnung mit einem Kennzeichen. Ihr habt 6 Minuten.“'],
     do: ['Arbeitsblätter verteilen (1 pro Paar).', 'Timer starten (T), herumgehen, helfen.', 'Wer früher fertig ist: Zusatzaufgabe (Gegenrede zu Kommentar 1).'],
     info: ['Lösung: 1 H · 2 K · 3 H · 4 H · 5 G'] },
 
