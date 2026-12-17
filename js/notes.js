@@ -32,8 +32,8 @@ window.NOTES = [
     do: ['1–2 Schüler ordnen am Smartboard, die Klasse hilft.', '„Prüfen“ → bei Rot kurz nachfragen. Sonst „Lösung + Beispiele“.', 'Ca. 3 Min.'],
     info: ['Lösung: Schublade → Abwerten → Gefahr → Aufruf → Gewalt', 'Textbezug: Hass kann sich „nicht selbst mäßigen“ (Z. 59 f.).'] },
 
-  { titel: 'Aufgabe 2', say: ['„Ihr kennt das 4-Seiten-Modell. Analysiert Kommentar 3 auf der Rückseite. Ihr habt 3 Minuten.“'],
-    do: ['Timer starten.', 'Danach: Paare nennen je eine Seite, ihr klickt das Feld an. Fazit erscheint, wenn alle 4 offen sind.', 'Wenn die Zeit knapp ist: nur Sachebene und Beziehungsebene.'],
+  { titel: 'Aufgabe 2', say: ['„Ihr kennt das 4-Seiten-Modell (Kommunikationsquadrat): Sachinhalt, Selbstoffenbarung, Beziehung, Appell. Analysiert Kommentar 3 auf der Rückseite. Ihr habt 3 Minuten.“'],
+    do: ['Timer starten.', 'Danach: Paare nennen je eine Seite, ihr klickt das Feld an. Fazit erscheint, wenn alle 4 offen sind.', 'Wenn die Zeit knapp ist: nur Sachinhalt und Beziehung.'],
     info: ['Optional Axiome: Inhalts- und Beziehungsaspekt – bei Hassrede dominiert die Beziehung.'] },
 
   { titel: 'Warum so wirkungsvoll?', say: ['„Welcher Kommentar bekommt wohl mehr Likes – 3 oder 5? Besprecht das 1 Minute mit eurem Nachbarn.“'],
