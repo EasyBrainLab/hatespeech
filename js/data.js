@@ -34,7 +34,7 @@ window.DATA = {
     hinweis: "Nordheim und Südheim sind ausgedacht.",
   },
 
-  // Kommentare für Erarbeitung I. typ: H = Hassrede, K = harte, aber legitime Kritik, G = kultivierte Gegenrede
+  // Kommentare für Erarbeitung I. typ: H = Hassrede, K = harte, aber legitime Kritik, G = sachliche Gegenrede
   kommentare: [
     { nr: 1, name: "maxi_2008", text: "Die Nordheimer sind doch alle gleich. Faul und laut. Die passen einfach nicht zu uns.", typ: "H",
       warum: "pauschal („alle gleich“), wertet eine ganze Gruppe ab, keine Sachinfo" },
@@ -55,7 +55,7 @@ window.DATA = {
     K: { name: "Harte, aber legitime Kritik", kurz: "gegen eine Entscheidung, mit Grund",
       kennzeichen: ["kritisiert eine Entscheidung oder ein Verhalten", "nicht gegen Menschen als Gruppe", "hat einen sachlichen Grund", "darf auch verärgert sein"],
       bsp: "„Der Bürgermeister hat das echt schlecht erklärt. Das muss besser werden.“" },
-    G: { name: "Kultivierte Gegenrede", kurz: "widerspricht sachlich und erklärt",
+    G: { name: "Sachliche Gegenrede", kurz: "widerspricht sachlich und erklärt",
       kennzeichen: ["widerspricht der Hassrede", "argumentiert, begründet, erklärt", "sachlich und respektvoll"],
       bsp: "„Man kann nicht alle aus einem Ort über einen Kamm scheren. Jeder Mensch ist anders.“" },
   },
